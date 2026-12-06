@@ -4,7 +4,9 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows.Input;
+using System.Windows.Navigation;
 
 namespace Toastmappers
 {
@@ -138,6 +140,55 @@ namespace Toastmappers
       }
     }
 
+    public List<string> Months
+    {
+      get
+      {
+        return new(["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]);
+
+      }
+    }
+
+    public List<string> Years
+    {
+      get
+      {
+        return new(["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]);
+      }
+    }
+    
+    public int CurrentYear
+    {
+      get { return 8; }
+    }
+
+    public int LastMonth
+    {
+      get
+      {
+        int m = DateTime.Now.Month;
+        int t = 0;
+        if (m == 1)
+          t = 11;
+        else
+          t = m - 2; 
+        
+        return t;
+      }
+    }
+    private string _month;
+    public string Month
+    {
+      set { _month = value; }
+      get { return _month; }
+    }
+
+    private string _year;
+    public string Year
+    {
+      set { _year = value; }
+      get { return _year; }
+    }
     public HashSet<string> GetAllAttendees(MeetingModelBase meeting)
     {
       HashSet<string> attendees =
@@ -162,17 +213,58 @@ namespace Toastmappers
 
       return attendees;
     }
+
+    private ObservableCollection<string> _attendanceResults = new();
+    public ObservableCollection<string> AttendanceResults
+    {
+      get { return _attendanceResults; }// set { _attendanceResults = value; }
+    }
     public void ShowAttendance()
     {
-      _findResults.Clear();
+      _attendanceResults?.Clear();
+      //NotifyPropertyChanged(() => AttendanceResults);
+
       List<string> names = [];
 
-      List<string> mNames = _members.Select(it => it.Name).ToList();
+      List<string> mNames = [.. _members.Select(it => it.Name)];
+      var mn = Month;
+      static string GetMonthNumber(string mn)
+      {
+        switch (mn)
+        {
+          case "January":
+            return "01";
+          case "February":
+            return "02";
+          case "March":
+            return "03";
+          case "April":
+            return "04";
+          case "May":
+            return "05";
+          case "June":
+            return "06";
+          case "July":
+            return "07";
+          case "August":
+            return "08";
+          case "September":
+            return "09";
+          case "October":
+            return "10";
+          case "November":
+            return "11";
+          case "December":
+            return "12";
+        }
+        return "";
+      }
 
-      var res = _meetings.Where(it => it.DayOfMeeting.Contains("2026"));
-      var res2 = res.Where(it => it.DayOfMeeting.Contains("10-"));
+      string mnth = @GetMonthNumber(mn) + "-" + ".." + "-" + Year;
 
-      foreach (var m in res2)
+      var matching = _meetings.Where(it => Regex.IsMatch(it.DayOfMeeting, mnth)).ToList();
+
+      foreach (var m in matching)
       {
         var attendees = GetAllAttendees(m);
         foreach (var a in attendees)
@@ -180,12 +272,15 @@ namespace Toastmappers
       }
 
       List<string> outs = mNames.Except(names).ToList();
+      if (_attendanceResults == null)
+        _attendanceResults = new ObservableCollection<string>();
 
-      var f = Tuple.Create("October", outs);
-      _findResults.Add(f);
-
-      if (_findResults.Count > 0)
-        NotifyPropertyChanged(() => FindResults);
+      foreach (var a in outs)
+      {
+        _attendanceResults.Add(a);
+      }
+      if (_attendanceResults.Count > 0)
+        NotifyPropertyChanged(() => AttendanceResults);
     }
 
     public bool Toastmaster

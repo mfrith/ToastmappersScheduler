@@ -527,13 +527,13 @@ namespace Toastmappers
         return meetings;
       }
 
-      if (month == 12 || month == 10) //december
+      if (month == 12)// || month == 10) //december
       {
         // account for Christmas
         meetings.Add(firstWednesday);
         meetings.Add(secondWednesday);
         meetings.Add(thirdWednesday);
-        //meetings.Add(fourthWednesday);
+        meetings.Add(fourthWednesday);
         return meetings;
       }
 

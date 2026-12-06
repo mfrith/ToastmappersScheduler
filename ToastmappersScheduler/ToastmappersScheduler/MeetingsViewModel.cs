@@ -750,12 +750,12 @@ namespace Toastmappers
       if (!Directory.Exists(_home + "\\Data"))
         Directory.CreateDirectory(_home + "\\Data");
 
-      FileStream fs = null;
-      if (!File.Exists(_home + "\\Data\\meetings.json"))
-      {
-        fs = File.Create(_home + "\\Data\\meetings.json");
-        fs.Close();
-      }
+      //FileStream fs = null;
+      //if (!File.Exists(_home + "\\Data\\meetings.json"))
+      //{
+      //  fs = File.Create(_home + "\\Data\\meetings.json");
+      //  fs.Close();
+      //}
 
       //string json = File.ReadAllText(_home + "\\Data\\meetings.json");
       //var meetingList = JsonConvert.DeserializeObject<List<MeetingModelRegular>>(json);
