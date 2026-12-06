@@ -74,9 +74,9 @@ namespace Toastmappers
       };
 
       byte[] data = Encoding.UTF8.GetBytes(json);
-      Utf8JsonReader reader = new Utf8JsonReader(data, isFinalBlock: true, state: default);
+      Utf8JsonReader reader = new(data, isFinalBlock: true, state: default);
       string propertyName = string.Empty;
-      MemberModel member = new MemberModel();
+      MemberModel member = new();
       //MemberModel member = JsonConvert.DeserializeObject<MemberModel>(json);
       //reader.Read(); reader.Read();
       //var name = reader.GetString();
@@ -191,24 +191,24 @@ namespace Toastmappers
         using (var writer = new Utf8JsonWriter(stream))//, options))
         {
           writer.WriteStartObject();
-          writer.WriteString("Name", member.Name);
-          writer.WriteNumber("MemberID", member.MemberID);
-          writer.WriteString("Toastmaster", member.Toastmaster.ToString("MM-dd-yyyy"));
-          writer.WriteString("Speaker", member.Speaker.ToString("MM-dd-yyyy"));
-          writer.WriteString("GeneralEvaluator", member.GeneralEvaluator.ToString("MM-dd-yyyy"));
-          writer.WriteString("Evaluator", member.Evaluator.ToString("MM-dd-yyyy"));
-          writer.WriteString("TT", member.TT.ToString("MM-dd-yyyy"));
-          writer.WriteString("Ah", member.Ah.ToString("MM-dd-yyyy"));
-          writer.WriteString("Gram", member.Gram.ToString("MM-dd-yyyy"));
-          writer.WriteString("Timer", member.Timer.ToString("MM-dd-yyyy"));
-          writer.WriteString("Quiz", member.Quiz.ToString("MM-dd-yyyy"));
-          writer.WriteString("Video", member.Video.ToString("MM-dd-yyyy"));
-          writer.WriteString("HotSeat", member.HotSeat.ToString("MM-dd-yyyy"));
-          writer.WriteBoolean("HasBeenOfficer", member.HasBeenOfficer);
-          writer.WriteBoolean("CanBeToastmaster", member.CanBeToastmaster);
-          writer.WriteBoolean("CanBeEvaluator", member.CanBeEvaluator);
+          writer.WriteString(nameof(Name), member.Name);
+          writer.WriteNumber(nameof(MemberID), member.MemberID);
+          writer.WriteString(nameof(Toastmaster), member.Toastmaster.ToString("MM-dd-yyyy"));
+          writer.WriteString(nameof(Speaker), member.Speaker.ToString("MM-dd-yyyy"));
+          writer.WriteString(nameof(GeneralEvaluator), member.GeneralEvaluator.ToString("MM-dd-yyyy"));
+          writer.WriteString(nameof(Evaluator), member.Evaluator.ToString("MM-dd-yyyy"));
+          writer.WriteString(nameof(TT), member.TT.ToString("MM-dd-yyyy"));
+          writer.WriteString(nameof(Ah), member.Ah.ToString("MM-dd-yyyy"));
+          writer.WriteString(nameof(Gram), member.Gram.ToString("MM-dd-yyyy"));
+          writer.WriteString(nameof(Timer), member.Timer.ToString("MM-dd-yyyy"));
+          writer.WriteString(nameof(Quiz), member.Quiz.ToString("MM-dd-yyyy"));
+          writer.WriteString(nameof(Video), member.Video.ToString("MM-dd-yyyy"));
+          writer.WriteString(nameof(HotSeat), member.HotSeat.ToString("MM-dd-yyyy"));
+          writer.WriteBoolean(nameof(HasBeenOfficer), member.HasBeenOfficer);
+          writer.WriteBoolean(nameof(CanBeToastmaster), member.CanBeToastmaster);
+          writer.WriteBoolean(nameof(CanBeEvaluator), member.CanBeEvaluator);
 
-            writer.WriteStartArray("MeetingsOut");
+            writer.WriteStartArray(nameof(MeetingsOut));
             foreach (DateTime m in member.MeetingsOut)
             {
               writer.WriteStringValue(m.ToString("MM-dd-yyyy"));
@@ -216,7 +216,7 @@ namespace Toastmappers
             writer.WriteEndArray();
 
 
-            writer.WriteStartArray("Mentors");
+            writer.WriteStartArray(nameof(Mentors));
             foreach (string m in member.Mentors)
             {
               writer.WriteStringValue(m);
@@ -224,7 +224,7 @@ namespace Toastmappers
             writer.WriteEndArray();
  
 
-          writer.WriteBoolean("IsCurrentMember", member.IsCurrentMember);
+          writer.WriteBoolean(nameof(IsCurrentMember), member.IsCurrentMember);
 
           writer.WriteEndObject();
 

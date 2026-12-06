@@ -926,9 +926,33 @@
           <DockPanel HorizontalAlignment="Left" LastChildFill="False">
             <Button Margin="10" Width="130" Height="25" HorizontalAlignment="Left" Command="{Binding GenerateReportCmd}" Content="Create Monthly Schedule"/>
           </DockPanel>
-          <DockPanel HorizontalAlignment="Left" LastChildFill="False">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+           <StackPanel HorizontalAlignment="Left" >
+            <DockPanel>
+              <ComboBox Name="Foo2" Margin="10" Width="100" Height="25" HorizontalAlignment="Left" SelectedValue="{Binding Month}"
+             ItemsSource="{Binding Months}" SelectedIndex="{Binding LastMonth, Mode=OneWay}"  
+            />
+              <ComboBox Name="Year" Margin="10" Width="100" Height="25" HorizontalAlignment="Left" SelectedValue="{Binding Year}"
+            ItemsSource="{Binding Years}" SelectedIndex="{Binding CurrentYear, Mode=OneWay}"  
+            />
+            </DockPanel>
+ 
             <Button Margin="10" Width="130" Height="25" HorizontalAlignment="Left" Command="{Binding MemberAttendanceCmd}" Content="Attendance"/>
-          </DockPanel>
+          </StackPanel>
+            <ListBox Grid.Column="1" ItemsSource="{Binding AttendanceResults}">
+              <!--<ListBox.ItemTemplate>
+                <DataTemplate>
+                  <Expander Grid.Column="1" Header="{Binding Item1}" >
+                    <ListBox Height="100" ItemsSource="{Binding Item2}"/>
+                  </Expander>
+                </DataTemplate>
+              </ListBox.ItemTemplate>-->
+            </ListBox>
+          </Grid>
         </StackPanel>
 
         <!--<StackPanel>
